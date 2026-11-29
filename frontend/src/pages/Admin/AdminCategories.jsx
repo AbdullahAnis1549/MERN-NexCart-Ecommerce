@@ -107,7 +107,7 @@ function AdminCategories() {
     <div>
       <div className="admin-card">
         <div className="admin-card-header">
-          <h3>🗂️ Category Management ({categories.length})</h3>
+          <h3>Category Management ({categories.length})</h3>
           <div style={{ display: "flex", gap: "1rem" }}>
             <input
               type="text"
@@ -125,7 +125,7 @@ function AdminCategories() {
         {loading ? (
           <div style={{ padding: "2rem", textAlign: "center" }}>Loading categories...</div>
         ) : error ? (
-          <div style={{ padding: "2rem", color: "red" }}>{error}</div>
+          <div style={{ padding: "2rem", color: "var(--admin-danger)" }}>{error}</div>
         ) : (
           <div className="table-responsive">
             <table className="admin-table">
@@ -140,7 +140,7 @@ function AdminCategories() {
               <tbody>
                 {filteredCategories.length === 0 ? (
                   <tr>
-                    <td colSpan="4" style={{ textAlign: "center", color: "#64748b" }}>
+                    <td colSpan="4" style={{ textAlign: "center", color: "var(--admin-muted)" }}>
                       No categories found.
                     </td>
                   </tr>
@@ -162,7 +162,7 @@ function AdminCategories() {
                         <strong>{cat.name || cat.categoryName}</strong>
                       </td>
                       <td>
-                        <code style={{ fontSize: "0.8rem", color: "#64748b" }}>{cat._id}</code>
+                        <code style={{ fontSize: "0.8rem", color: "var(--admin-muted)" }}>{cat._id}</code>
                       </td>
                       <td>
                         <button className="btn-action-edit" onClick={() => openEditModal(cat)}>
@@ -186,7 +186,7 @@ function AdminCategories() {
         <div className="modal-overlay">
           <div className="modal-container">
             <div className="modal-header">
-              <h3>{editingCategory ? "✏️ Edit Category" : "➕ Add New Category"}</h3>
+              <h3>{editingCategory ? "Edit Category" : "Add New Category"}</h3>
               <button className="modal-close" onClick={closeModal}>
                 &times;
               </button>
@@ -194,7 +194,7 @@ function AdminCategories() {
             <form onSubmit={handleSubmit}>
               <div className="modal-body">
                 {formError && (
-                  <div style={{ color: "red", marginBottom: "1rem", fontSize: "0.9rem" }}>
+                  <div style={{ color: "var(--admin-danger)", marginBottom: "1rem", fontSize: "0.9rem" }}>
                     {formError}
                   </div>
                 )}

@@ -114,7 +114,7 @@ function AdminBanners() {
     <div>
       <div className="admin-card">
         <div className="admin-card-header">
-          <h3>🖼️ Promotional Banners ({banners.length})</h3>
+          <h3>Promotional Banners ({banners.length})</h3>
           <button className="btn-primary" onClick={openCreateModal}>
             ➕ Create New Banner
           </button>
@@ -123,7 +123,7 @@ function AdminBanners() {
         {loading ? (
           <div style={{ padding: "2rem", textAlign: "center" }}>Loading banners...</div>
         ) : error ? (
-          <div style={{ padding: "2rem", color: "red" }}>{error}</div>
+          <div style={{ padding: "2rem", color: "var(--admin-danger)" }}>{error}</div>
         ) : (
           <div className="table-responsive">
             <table className="admin-table">
@@ -138,7 +138,7 @@ function AdminBanners() {
               <tbody>
                 {banners.length === 0 ? (
                   <tr>
-                    <td colSpan="4" style={{ textAlign: "center", color: "#64748b" }}>
+                    <td colSpan="4" style={{ textAlign: "center", color: "var(--admin-muted)" }}>
                       No promotional banners found.
                     </td>
                   </tr>
@@ -182,7 +182,7 @@ function AdminBanners() {
         <div className="modal-overlay">
           <div className="modal-container">
             <div className="modal-header">
-              <h3>{editingBanner ? "✏️ Edit Banner" : "➕ Add Promotional Banner"}</h3>
+              <h3>{editingBanner ? "Edit Banner" : "Add Promotional Banner"}</h3>
               <button className="modal-close" onClick={closeModal}>
                 &times;
               </button>
@@ -190,7 +190,7 @@ function AdminBanners() {
             <form onSubmit={handleSubmit}>
               <div className="modal-body">
                 {formError && (
-                  <div style={{ color: "red", marginBottom: "1rem", fontSize: "0.9rem" }}>
+                  <div style={{ color: "var(--admin-danger)", marginBottom: "1rem", fontSize: "0.9rem" }}>
                     {formError}
                   </div>
                 )}

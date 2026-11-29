@@ -66,7 +66,7 @@ function AdminOrders() {
     <div>
       <div className="admin-card">
         <div className="admin-card-header">
-          <h3>📋 Customer Orders ({orders.length})</h3>
+          <h3>Customer Orders ({orders.length})</h3>
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
             <input
               type="text"
@@ -95,7 +95,7 @@ function AdminOrders() {
         {loading ? (
           <div style={{ padding: "2rem", textAlign: "center" }}>Loading orders...</div>
         ) : error ? (
-          <div style={{ padding: "2rem", color: "red" }}>{error}</div>
+          <div style={{ padding: "2rem", color: "var(--admin-danger)" }}>{error}</div>
         ) : (
           <div className="table-responsive">
             <table className="admin-table">
@@ -113,7 +113,7 @@ function AdminOrders() {
               <tbody>
                 {filteredOrders.length === 0 ? (
                   <tr>
-                    <td colSpan="7" style={{ textAlign: "center", color: "#64748b" }}>
+                    <td colSpan="7" style={{ textAlign: "center", color: "var(--admin-muted)" }}>
                       No orders found.
                     </td>
                   </tr>
@@ -121,13 +121,13 @@ function AdminOrders() {
                   filteredOrders.map((order) => (
                     <tr key={order._id}>
                       <td>
-                        <strong style={{ color: "#0284c7" }}>
+                        <strong style={{ color: "var(--admin-accent)" }}>
                           #{order._id.substring(order._id.length - 6).toUpperCase()}
                         </strong>
                       </td>
                       <td>
                         <strong>{order.userId?.name || "Guest Customer"}</strong>
-                        <div style={{ fontSize: "0.75rem", color: "#64748b" }}>
+                        <div style={{ fontSize: "0.75rem", color: "var(--admin-muted)" }}>
                           {order.userId?.email || ""}
                         </div>
                       </td>
@@ -179,15 +179,15 @@ function AdminOrders() {
         <div className="modal-overlay">
           <div className="modal-container" style={{ maxWidth: "700px" }}>
             <div className="modal-header">
-              <h3>📦 Order Details #{selectedOrder._id.substring(selectedOrder._id.length - 6).toUpperCase()}</h3>
+              <h3>Order Details #{selectedOrder._id.substring(selectedOrder._id.length - 6).toUpperCase()}</h3>
               <button className="modal-close" onClick={closeModal}>
                 &times;
               </button>
             </div>
             <div className="modal-body">
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1.5rem" }}>
-                <div style={{ background: "#f8fafc", padding: "1rem", borderRadius: "8px" }}>
-                  <h4 style={{ margin: "0 0 0.5rem 0", color: "#0f172a" }}>👤 Customer Info</h4>
+                <div style={{ background: "var(--admin-surface)", padding: "1rem", borderRadius: "8px" }}>
+                  <h4 style={{ margin: "0 0 0.5rem 0", color: "var(--admin-text)" }}>👤 Customer Info</h4>
                   <p style={{ margin: 0, fontSize: "0.9rem" }}>
                     <strong>Name:</strong> {selectedOrder.userId?.name || "N/A"}
                   </p>
@@ -199,8 +199,8 @@ function AdminOrders() {
                   </p>
                 </div>
 
-                <div style={{ background: "#f8fafc", padding: "1rem", borderRadius: "8px" }}>
-                  <h4 style={{ margin: "0 0 0.5rem 0", color: "#0f172a" }}>🏠 Shipping Address</h4>
+                <div style={{ background: "var(--admin-surface)", padding: "1rem", borderRadius: "8px" }}>
+                  <h4 style={{ margin: "0 0 0.5rem 0", color: "var(--admin-text)" }}>🏠 Shipping Address</h4>
                   <p style={{ margin: 0, fontSize: "0.85rem" }}>
                     {selectedOrder.shippingAddress || "No address provided"}
                   </p>
@@ -235,7 +235,7 @@ function AdminOrders() {
                 <p style={{ margin: "0.25rem 0", fontSize: "0.9rem" }}>
                   Shipping Fee: Rs. {selectedOrder.shippingCharge || 0}
                 </p>
-                <h3 style={{ margin: "0.5rem 0", color: "#0f172a" }}>
+                <h3 style={{ margin: "0.5rem 0", color: "var(--admin-text)" }}>
                   Grand Total: Rs. {selectedOrder.grandTotal?.toLocaleString() || selectedOrder.totalAmount?.toLocaleString()}
                 </h3>
               </div>

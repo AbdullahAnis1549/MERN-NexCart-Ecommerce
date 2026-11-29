@@ -327,7 +327,7 @@ function AdminProducts() {
     <div>
       <div className="admin-card">
         <div className="admin-card-header">
-          <h3>📦 Product Management ({products.length})</h3>
+          <h3>Product Management ({products.length})</h3>
           <div style={{ display: "flex", gap: "1rem" }}>
             <input
               type="text"
@@ -345,7 +345,7 @@ function AdminProducts() {
         {loading ? (
           <div style={{ padding: "2rem", textAlign: "center" }}>Loading products...</div>
         ) : error ? (
-          <div style={{ padding: "2rem", color: "red" }}>{error}</div>
+          <div style={{ padding: "2rem", color: "var(--admin-danger)" }}>{error}</div>
         ) : (
           <div className="table-responsive">
             <table className="admin-table">
@@ -365,7 +365,7 @@ function AdminProducts() {
               <tbody>
                 {filteredProducts.length === 0 ? (
                   <tr>
-                    <td colSpan="9" style={{ textAlign: "center", color: "#64748b" }}>
+                    <td colSpan="9" style={{ textAlign: "center", color: "var(--admin-muted)" }}>
                       No products found.
                     </td>
                   </tr>
@@ -458,7 +458,7 @@ function AdminProducts() {
                             </div>
                           )}
                           {(!product.colors || product.colors.length === 0) && (!product.sizes || product.sizes.length === 0) && (
-                            <span style={{ color: "#64748b", fontSize: "0.75rem" }}>Standard</span>
+                            <span style={{ color: "var(--admin-muted)", fontSize: "0.75rem" }}>Standard</span>
                           )}
                         </div>
                       </td>
@@ -531,7 +531,7 @@ function AdminProducts() {
         <div className="modal-overlay">
           <div className="modal-container" style={{ maxWidth: "680px" }}>
             <div className="modal-header">
-              <h3>{editingProduct ? "✏️ Edit Product" : "➕ Add New Product"}</h3>
+              <h3>{editingProduct ? "Edit Product" : "Add New Product"}</h3>
               <button className="modal-close" onClick={closeModal}>
                 &times;
               </button>
@@ -539,7 +539,7 @@ function AdminProducts() {
             <form onSubmit={handleSubmit}>
               <div className="modal-body">
                 {formError && (
-                  <div style={{ color: "#ef4444", backgroundColor: "rgba(239, 68, 68, 0.1)", padding: "0.75rem", borderRadius: "8px", marginBottom: "1rem", fontSize: "0.85rem", border: "1px solid rgba(239, 68, 68, 0.3)" }}>
+                  <div style={{ color: "var(--admin-danger)", backgroundColor: "rgba(239, 68, 68, 0.1)", padding: "0.75rem", borderRadius: "8px", marginBottom: "1rem", fontSize: "0.85rem", border: "1px solid rgba(239, 68, 68, 0.3)" }}>
                     {formError}
                   </div>
                 )}
@@ -645,7 +645,7 @@ function AdminProducts() {
                   {/* Active Colors list */}
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.85rem", minHeight: "32px" }}>
                     {formData.colors.length === 0 ? (
-                      <span style={{ color: "#64748b", fontSize: "0.8rem" }}>No colors added yet.</span>
+                      <span style={{ color: "var(--admin-muted)", fontSize: "0.8rem" }}>No colors added yet.</span>
                     ) : (
                       formData.colors.map((c, i) => (
                         <span
@@ -678,7 +678,7 @@ function AdminProducts() {
                             style={{
                               background: "none",
                               border: "none",
-                              color: "#ef4444",
+                              color: "var(--admin-danger)",
                               cursor: "pointer",
                               padding: "0 0.2rem",
                               fontWeight: "bold",
@@ -760,7 +760,7 @@ function AdminProducts() {
                   {/* Active sizes chips */}
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginBottom: "0.85rem", minHeight: "28px" }}>
                     {formData.sizes.length === 0 ? (
-                      <span style={{ color: "#64748b", fontSize: "0.8rem" }}>No sizes added yet.</span>
+                      <span style={{ color: "var(--admin-muted)", fontSize: "0.8rem" }}>No sizes added yet.</span>
                     ) : (
                       formData.sizes.map((s) => (
                         <span
@@ -785,7 +785,7 @@ function AdminProducts() {
                             style={{
                               background: "none",
                               border: "none",
-                              color: "#ef4444",
+                              color: "var(--admin-danger)",
                               cursor: "pointer",
                               padding: "0 0.2rem",
                               fontWeight: "bold",
@@ -891,7 +891,7 @@ function AdminProducts() {
                         </table>
                       </div>
                     ) : (
-                      <p style={{ color: "#64748b", fontSize: "0.8rem", margin: 0 }}>
+                      <p style={{ color: "var(--admin-muted)", fontSize: "0.8rem", margin: 0 }}>
                         Click "Sync Matrix" to configure stock per combination, or simply use the Overall Stock below.
                       </p>
                     )}
